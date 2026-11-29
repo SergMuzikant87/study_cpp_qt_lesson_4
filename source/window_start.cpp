@@ -145,8 +145,8 @@ void Window_Start::visual_components_update(void)
     pos_act_progressbar->setValue(pos_act_percent);
     motor_status->value_set
     (
-        (__data_online->data.pos_act != __data_online->data.pos_set),
-        (rotation_direction_t)(__data_online->data.pos_act > __data_online->data.pos_set)
+        (__data_online->data.motor_move_clockwise || __data_online->data.motor_move_counter_clockwise),
+        (rotation_direction_t)__data_online->data.motor_move_counter_clockwise
     );
 }
 

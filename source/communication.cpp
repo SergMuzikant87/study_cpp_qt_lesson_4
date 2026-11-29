@@ -111,6 +111,13 @@ QList<QString> Communication_Serial_Port::available_ports_names_get()
 Communication_Simulation::Communication_Simulation(Options * options, QObject * parent)
 : Communication(options, parent)
 {
+    uint8_t * cur_data_byte_pointer = ((uint8_t *)(&data));
+    uint8_t data_size = sizeof(data);
+    while(data_size--)
+    {
+        *cur_data_byte_pointer++ = 0;
+    }
+
     data_update_timer = new QTimer(this);
     QObject::connect(data_update_timer, &QTimer::timeout, this, &Communication_Simulation::data_update, Qt::QueuedConnection);
     data_update_timer->start(500);
@@ -185,8 +192,11 @@ void Communication_Simulation::response_bytes_read()
 
 void Communication_Simulation::data_update(void)
 {
-    data.pos_act += (data.pos_act < data.pos_set);
-    data.pos_act -= (data.pos_act > data.pos_set);
+
+    data.motor_move_clockwise = (data.pos_act < data.pos_set);
+    data.motor_move_counter_clockwise = (data.pos_act > data.pos_set);
+    data.pos_act += data.motor_move_clockwise;
+    data.pos_act -= data.motor_move_counter_clockwise;
 
     data.temperature
     =
