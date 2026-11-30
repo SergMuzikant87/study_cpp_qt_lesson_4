@@ -47,6 +47,8 @@ __data_online(data_online)
     pos_buttons_group_layout = new QHBoxLayout(pos_buttons_group);
     pos_inc_button = new QPushButton("вправо", pos_buttons_group);
     pos_dec_button = new QPushButton("влево", pos_buttons_group);
+    pos_inc_button->setCheckable(true);
+    pos_dec_button->setCheckable(true);
 
     motor_group = new QGroupBox(control_group);
     motor_layout = new QHBoxLayout(motor_group);
