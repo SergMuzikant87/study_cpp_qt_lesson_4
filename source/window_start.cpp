@@ -99,6 +99,9 @@ __data_online(data_online)
     pos_set_progressbar->setMaximum(options->position_maximum);
     pos_act_progressbar->setMinimum(options->position_minimum);
     pos_act_progressbar->setMaximum(options->position_maximum);
+    pos_set_progressbar->setValue(options->position_minimum);
+    pos_act_progressbar->setValue(options->position_minimum);
+
 
     QObject::connect(pos_inc_button, &QPushButton::clicked, this, &Window_Start::slot_pos_inc_cmd_build);
     QObject::connect(pos_dec_button, &QPushButton::clicked, this, &Window_Start::slot_pos_dec_cmd_build);
