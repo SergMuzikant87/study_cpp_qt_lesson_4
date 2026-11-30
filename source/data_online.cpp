@@ -13,8 +13,8 @@ Data_Online::Data_Online(Communication * communication, QObject * parent)
 
     __data_update_timer = new QTimer(this);
     QObject::connect(communication, &Communication::response_ok, this, &Data_Online::data_update, Qt::QueuedConnection);
-    QObject::connect(__data_update_timer, &QTimer::timeout, this, &Data_Online::cmd_online_data_get_send);
-    QObject::connect(this, &Data_Online::cmd_send, communication, &Communication::request_build);
+    QObject::connect(__data_update_timer, &QTimer::timeout, this, &Data_Online::cmd_online_data_get_send, Qt::QueuedConnection);
+    QObject::connect(this, &Data_Online::cmd_send, communication, &Communication::request_build, Qt::QueuedConnection);
     __data_update_timer->start(500);
 }
 

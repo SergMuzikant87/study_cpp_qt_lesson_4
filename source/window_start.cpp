@@ -103,11 +103,11 @@ __data_online(data_online)
     pos_act_progressbar->setValue(options->position_minimum);
 
 
-    QObject::connect(pos_inc_button, &QPushButton::clicked, this, &Window_Start::slot_pos_inc_cmd_build);
-    QObject::connect(pos_dec_button, &QPushButton::clicked, this, &Window_Start::slot_pos_dec_cmd_build);
-    QObject::connect(this, &Window_Start::cmd_send, communication, &Communication::request_build);
-    QObject::connect(__visual_components_update_timer, &QTimer::timeout, this, &Window_Start::visual_components_update);
-    QObject::connect(data_online, &Data_Online::data_updated, this, &Window_Start::visual_components_set);
+    QObject::connect(pos_inc_button, &QPushButton::clicked, this, &Window_Start::slot_pos_inc_cmd_build, Qt::QueuedConnection);
+    QObject::connect(pos_dec_button, &QPushButton::clicked, this, &Window_Start::slot_pos_dec_cmd_build, Qt::QueuedConnection);
+    QObject::connect(this, &Window_Start::cmd_send, communication, &Communication::request_build, Qt::QueuedConnection);
+    QObject::connect(__visual_components_update_timer, &QTimer::timeout, this, &Window_Start::visual_components_update, Qt::QueuedConnection);
+    QObject::connect(data_online, &Data_Online::data_updated, this, &Window_Start::visual_components_set, Qt::QueuedConnection);
 
 }
 
