@@ -47,8 +47,6 @@ __data_online(data_online)
     pos_buttons_group_layout = new QHBoxLayout(pos_buttons_group);
     pos_inc_button = new QPushButton("вправо", pos_buttons_group);
     pos_dec_button = new QPushButton("влево", pos_buttons_group);
-    pos_inc_button->setCheckable(true);
-    pos_dec_button->setCheckable(true);
 
     motor_group = new QGroupBox(control_group);
     motor_layout = new QHBoxLayout(motor_group);
@@ -95,6 +93,13 @@ __data_online(data_online)
 
     temp_sensor_group_layout->addWidget(temp_sensor_indicator, 0, Qt::AlignTop);
 
+    pos_inc_button->setCheckable(true);
+    pos_dec_button->setCheckable(true);
+    pos_set_progressbar->setMinimum(options->position_minimum);
+    pos_set_progressbar->setMaximum(options->position_maximum);
+    pos_act_progressbar->setMinimum(options->position_minimum);
+    pos_act_progressbar->setMaximum(options->position_maximum);
+
     QObject::connect(pos_inc_button, &QPushButton::clicked, this, &Window_Start::slot_pos_inc_cmd_build);
     QObject::connect(pos_dec_button, &QPushButton::clicked, this, &Window_Start::slot_pos_dec_cmd_build);
     QObject::connect(this, &Window_Start::cmd_send, communication, &Communication::request_build);
@@ -122,29 +127,8 @@ void Window_Start::slot_pos_dec_cmd_build(void)
 
 void Window_Start::visual_components_update(void)
 {
-    uint8_t pos_set_percent
-    =
-    scale_int16
-    (
-        __data_online->data.pos_set,
-        __options->position_minimum,
-        __options->position_maximum,
-        PROGRESS_BAR_PERCENT_MINIMUM,
-        PROGRESS_BAR_PERCENT_MAXIMUM
-    );
-    pos_set_progressbar->setValue(pos_set_percent);
-
-    uint8_t pos_act_percent
-    =
-    scale_int16
-    (
-        __data_online->data.pos_act,
-        __options->position_minimum,
-        __options->position_maximum,
-        PROGRESS_BAR_PERCENT_MINIMUM,
-        PROGRESS_BAR_PERCENT_MAXIMUM
-    );
-    pos_act_progressbar->setValue(pos_act_percent);
+    pos_set_progressbar->setValue(__data_online->data.pos_set);
+    pos_act_progressbar->setValue(__data_online->data.pos_act);
     motor_status->value_set
     (
         (__data_online->data.motor_move_clockwise || __data_online->data.motor_move_counter_clockwise),
