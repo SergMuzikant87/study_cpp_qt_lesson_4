@@ -95,6 +95,8 @@ __data_online(data_online)
 
     pos_inc_button->setCheckable(true);
     pos_dec_button->setCheckable(true);
+    pos_inc_button->setText(" увеличить ");
+    pos_dec_button->setText(" уменьшить ");
     pos_set_progressbar->setMinimum(options->position_minimum);
     pos_set_progressbar->setMaximum(options->position_maximum);
     pos_act_progressbar->setMinimum(options->position_minimum);
