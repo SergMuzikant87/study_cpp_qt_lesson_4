@@ -109,7 +109,7 @@ __data_online(data_online)
     QObject::connect(pos_dec_button, &QPushButton::clicked, this, &Window_Start::slot_pos_dec_cmd_build, Qt::QueuedConnection);
     QObject::connect(this, &Window_Start::cmd_send, communication, &Communication::request_build, Qt::QueuedConnection);
     QObject::connect(__visual_components_update_timer, &QTimer::timeout, this, &Window_Start::visual_components_update, Qt::QueuedConnection);
-    QObject::connect(data_online, &Data_Online::data_updated, this, &Window_Start::visual_components_set, Qt::QueuedConnection);
+    QObject::connect(data_online, &Data_Online::data_updated, this, &Window_Start::visual_components_set);
 
 }
 
